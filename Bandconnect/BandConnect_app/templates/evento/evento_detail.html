@@ -1,0 +1,47 @@
+<h2>{{ evento.banda.nombre }}</h2>
+
+{% if evento.banda.imagen %}
+    <img src="{{ evento.banda.imagen.url }}" width="300">
+{% endif %}
+
+<p>Género: {{ evento.banda.get_genero_display }}</p>
+<p>Integrantes: {{ evento.banda.integrantes }}</p>
+
+<hr>
+
+<h3>Información del Evento</h3>
+
+<p>📅 Fecha: {{ evento.fecha }}</p>
+<p>⏰ Hora: {{ evento.hora }}</p>
+<p>📍 Lugar: {{ evento.lugar }}</p>
+<p>🏙 Ciudad: {{ evento.ciudad }}</p>
+
+{% if evento.es_gratuito %}
+
+    <p><strong>Evento gratuito</strong></p>
+
+    <a href="{% url 'evento_list' %}">
+        <button>Volver</button>
+    </a>
+
+{% else %}
+
+    <p><strong>Precio: ${{ evento.precio }}</strong></p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'entrada_comprar' evento.id %}">
+            <button>Comprar entrada</button>
+        </a>
+    {% else %}
+        <a href="{% url 'login' %}?next={% url 'entrada_comprar' evento.id %}">
+            <button>Iniciar sesión para comprar</button>
+        </a>
+    {% endif %}
+
+    <br><br>
+
+    <a href="{% url 'evento_list' %}">
+        <button>Volver</button>
+    </a>
+
+{% endif %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detalle de Evento</title>
+</head>
+<body>
+    <h1>{{ banda.nombre }}</h1>
+    <p><strong>Género:</strong> {{ banda.genero }}</p>
+    <p><strong>Integrantes:</strong> {{ banda.integrantes }}</p>
+    {% if banda.imagen %}
+        <img src="{{ banda.imagen.url }}" alt="Imagen de la banda" style="max-width:300px;">
+    {% endif %}
+    <h2>Evento</h2>
+    <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+    <p><strong>Lugar:</strong> {{ evento.lugar }}</p>
+    <p><strong>Ciudad:</strong> {{ evento.ciudad }}</p>
+    <p><strong>Entradas:</strong> {{ evento.entradas }}</p>
+    <p><strong>¿Es gratuito?:</strong> {{ evento.es_gratuito|yesno:"Sí,No" }}</p>
+    <h2>Comentarios</h2>
+    <ul>
+        {% for comentario in comentarios %}
+            <li>{{ comentario.texto }} - {{ comentario.autor.username }}</li>
+        {% empty %}
+            <li>No hay comentarios.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'evento_list' %}">Volver al listado</a>
+</body>
+</html>

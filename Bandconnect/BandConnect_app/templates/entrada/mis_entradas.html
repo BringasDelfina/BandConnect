@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mis Entradas</title>
+</head>
+<body>
+
+    <h1>Mis Entradas 🎟</h1>
+
+    {% if entradas %}
+        <ul>
+            {% for entrada in entradas %}
+                <li>
+                    <strong>Evento:</strong> {{ entrada.evento.nombre }} <br>
+                    <strong>Fecha:</strong> {{ entrada.evento.fecha }} <br>
+                    <strong>Cantidad:</strong> {{ entrada.cantidad }} <br>
+                    <strong>Total Pagado:</strong> ${{ entrada.precio_total }}
+                    <hr>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'evento_list' %}">
+            <button>Comprar más entradas</button>
+        </a>
+
+    {% else %}
+        <p>No compraste entradas todavía.</p>
+
+        <a href="{% url 'evento_list' %}">
+            <button>Ver eventos</button>
+        </a>
+    {% endif %}
+
+</body>
+</html>

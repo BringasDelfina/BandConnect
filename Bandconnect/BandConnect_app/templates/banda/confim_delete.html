@@ -1,0 +1,15 @@
+
+{% block content %}
+<div class="container py-4">
+  <h1>Eliminar Banda</h1>
+  <div class="alert alert-warning mt-3">
+    ¿Estás seguro/a que querés eliminar la banda <strong>{{ banda.nombre }}</strong>? Esta acción no se puede deshacer.
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'evento_list' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

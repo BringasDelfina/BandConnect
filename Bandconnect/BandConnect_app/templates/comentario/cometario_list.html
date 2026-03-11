@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Comentarios{% endblock %}
+
+{% block content %}
+<section class="px-10 py-20">
+
+  <h1 class="text-3xl font-bold mb-10">
+    Comentarios
+  </h1>
+
+  <div class="space-y-6">
+    {% for comentario in comentarios %}
+      <div class="bg-zinc-900 p-6 rounded-2xl">
+
+        <p class="text-gray-300 mb-4">
+          {{ comentario.texto }}
+        </p>
+
+        <div class="flex justify-between items-center text-sm text-gray-500">
+          <span>
+            {{ comentario.autor }} · {{ comentario.fecha }}
+          </span>
+
+          <a
+            href="{% url 'comentario_delete' comentario.id %}"
+            class="text-red-400 hover:text-red-300"
+          >
+            Eliminar
+          </a>
+        </div>
+
+      </div>
+    {% empty %}
+      <p class="text-gray-500">
+        No hay comentarios cargados.
+      </p>
+    {% endfor %}
+  </div>
+
+</section>
+{% endblock %}

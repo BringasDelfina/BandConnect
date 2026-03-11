@@ -1,0 +1,22 @@
+<h1>Eventos</h1>
+
+{% for evento in eventos %}
+    <div style="border:1px solid #ccc; padding:15px; margin-bottom:10px;">
+        <h3>{{ evento.banda.nombre }}</h3>
+
+        <p>📅 {{ evento.fecha }} - ⏰ {{ evento.hora }}</p>
+        <p>📍 {{ evento.lugar }} - {{ evento.ciudad }}</p>
+
+        {% if evento.es_gratuito %}
+            <p><strong>Evento gratuito</strong></p>
+        {% else %}
+            <p><strong>Precio: ${{ evento.precio|default:"A confirmar" }}</strong></p>
+        {% endif %}
+
+        <a href="{% url 'evento_detail' evento.id %}">
+            Ver detalle
+        </a>
+    </div>
+{% empty %}
+    <p>No hay eventos disponibles.</p>
+{% endfor %}

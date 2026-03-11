@@ -1,0 +1,12 @@
+<section class="eventos">
+  <h2>Próximos eventos</h2>
+
+  <div class="grid">
+    {% for evento in eventos %}
+      <div class="card">
+        <h3>{{ evento.nombre }}</h3>
+        <p>{{ evento.fecha }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>

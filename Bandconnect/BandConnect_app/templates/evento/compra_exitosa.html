@@ -1,0 +1,11 @@
+<h2>✅ Compra realizada con éxito</h2>
+
+<p>Has comprado una entrada para:</p>
+
+<p><strong>{{ evento.banda.nombre }}</strong></p>
+<p>📅 {{ evento.fecha }}</p>
+<p>📍 {{ evento.lugar }} - {{ evento.ciudad }}</p>
+
+<a href="{% url 'evento_list' %}">
+    Volver a eventos
+</a>

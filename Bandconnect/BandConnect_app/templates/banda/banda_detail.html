@@ -1,0 +1,21 @@
+<h2>{{ banda.nombre }}</h2>
+<p>Género: {{ banda.get_genero_display }}</p>
+<p>Integrantes: {{ banda.integrantes }}</p>
+
+<h3>Próximos eventos</h3>
+
+{% for evento in banda.eventos.all %}
+    <div>
+        <p>Fecha: {{ evento.fecha }}</p>
+        <p>Hora: {{ evento.hora }}</p>
+        <p>Lugar: {{ evento.lugar }}</p>
+        <p>Ciudad: {{ evento.ciudad }}</p>
+
+    {% if evento.es_gratuito %}
+        <p>Evento gratuito</p>
+    {% elif evento.precio %}
+        <p>Precio: ${{ evento.precio }}</p>
+    {% else %}
+        <p>Precio a confirmar</p>
+    {% endif %}
+
